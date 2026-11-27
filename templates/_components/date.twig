@@ -10,7 +10,7 @@
     date: 'now',
     relative: true,
     format: 'jS F Y',
-}|merge(_context) %}
+}|merge(_context|filter(value => value is not null)) %}
 
 {# A string such as 'now' or '2026-01-31' becomes a DateTime, so the relative branch can compare it. #}
 {% set data = data|merge({ date: date(data.date) }) %}

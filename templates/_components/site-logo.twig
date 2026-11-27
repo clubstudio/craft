@@ -10,7 +10,7 @@
     url: url('/'),
     label: siteName,
     class: 'h-10 w-auto',
-}|merge(_context) %}
+}|merge(_context|filter(value => value is not null)) %}
 
 <a href="{{ data.url }}" class="inline-flex shrink-0">
     {{ svg('@svg/logo.svg')|attr({

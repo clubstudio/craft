@@ -6,7 +6,7 @@
 #}
 {% set data = {
     links: [],
-}|merge(_context) %}
+}|merge(_context|filter(value => value is not null)) %}
 
 {% set links = data.links|filter(link => link.url ?? null) %}
 

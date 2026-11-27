@@ -8,7 +8,7 @@
 {% set data = {
     text: '',
     class: null,
-}|merge(_context) %}
+}|merge(_context|filter(value => value is not null)) %}
 
 {% import '_macros/classes' as classes %}
 

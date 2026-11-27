@@ -181,7 +181,7 @@ A Section's **Content Width** sets how wide its content is: Full bleed (edge to 
 Components in `_components/` take the values they show, never CMS content, so they work anywhere: in blocks, page templates and the style guide. Each one follows the same contract:
 
 - It starts with a header comment: its name and what it is, then its inputs, each with its default in brackets.
-- It sets those defaults with `{% set data = { … }|merge(_context) %}` and reads its inputs from `data`.
+- It sets those defaults with `{% set data = { … }|merge(_context|filter(value => value is not null)) %}` and reads its inputs from `data`. The filter means an input passed as `null`, such as an empty field, gets the default rather than replacing it.
 - `class` adds classes to the element its header names, as a string or an array, joined with `classes.combine()`.
 - Where its header lists `attributes`, that adds HTML attributes to the element it names, merged into one `attr()` call, so a class or type given there joins the component's own rather than repeating the attribute.
 - It's included with `only`, so it sees nothing but its inputs.
