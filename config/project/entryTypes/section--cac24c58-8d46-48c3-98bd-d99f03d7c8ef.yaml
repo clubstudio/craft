@@ -51,9 +51,9 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: f01ab0c4-931a-46aa-bcec-67b6c6941e21 # Plain Text
             handle: anchor
-            instructions: 'Optional. Lets you link straight to this section, e.g. "pricing" for /page#pricing. Spaces and capitals are converted for you.'
+            instructions: 'Optional. Lets you link straight to this section, e.g. "pricing" for /page#pricing.'
             label: Anchor
-            oldFieldUid: null
+            oldFieldUid: f01ab0c4-931a-46aa-bcec-67b6c6941e21 # Plain Text
             required: false
             tip: null
             type: craft\fieldlayoutelements\CustomField
