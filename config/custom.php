@@ -9,7 +9,7 @@
  * - The gutter on each side (--gutter in src/css/site.css): 1.5rem, then 2rem from 768px, 4rem from 1024px,
  *   5rem from 1280px and 8rem from 1536px. calc(100vw - 16rem) at 1536px is the width inside both gutters.
  * - Medium and Narrow content widths (--container-medium and --container-narrow): 1024px and 720px.
- * - The gap between columns (gap-6 in _components/layout/columns and _builder/blocks/faqs): 1.5rem.
+ * - The gap between columns (gap-6 in _components/layout/columns and _content-blocks/faqs): 1.5rem.
  * - The gap in Content & Media and the Hero (lg:gap-x-16 in _components/layout/split): 4rem.
  *
  * Columns keys name the Column Layout (11, 12, 21, 13, 31 or 111), and are sized for the widest column.

@@ -2,7 +2,7 @@
 {% import '_macros/classes' as classes %}
 
 <div class="space-y-6 {{ classes.textAlignment(block.textAlignment.value ?? 'left') }}">
-    {% include '_builder/builder' with {
+    {% include '_content-blocks' with {
         context: 'content-group',
         blocks: block.content.eagerly().all(),
         transformKey: transformKey,

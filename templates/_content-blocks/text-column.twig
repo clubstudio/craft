@@ -1,6 +1,6 @@
 {# Text Column: one column of text elements in a Columns block. #}
 <div class="space-y-6 flex flex-col h-full">
-    {% include '_builder/builder' with {
+    {% include '_content-blocks' with {
         context: context,
         blocks: block.content.eagerly().all(),
         transformKey: transformKey,

@@ -15,7 +15,15 @@
 {% set contentWidth = block.contentWidth.value ?? 'full-width' %}
 {% set transformKey = transforms.buildKey([transformKey, 'section', contentWidth]) %}
 
-{% embed '_builder/section' with { block: block, transformKey: transformKey, contentWidth: contentWidth } only %}
+{% embed '_components/layout/section' with {
+    backgroundColor: block.backgroundColor.value ?? null,
+    paddingTop: block.paddingTop.value ?? null,
+    paddingBottom: block.paddingBottom.value ?? null,
+    id: block.anchor ? block.anchor|kebab : null,
+    block: block,
+    transformKey: transformKey,
+    contentWidth: contentWidth,
+} only %}
     {% block content %}
         {% embed '_components/layout/container' with {
             width: contentWidth,
@@ -25,7 +33,7 @@
             contentWidth: contentWidth,
         } only %}
             {% block content %}
-                {% include '_builder/builder' with {
+                {% include '_content-blocks' with {
                     context: 'section',
                     blocks: block.sectionContent.eagerly().all(),
                     transformKey: transformKey,

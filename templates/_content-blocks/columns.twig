@@ -24,7 +24,7 @@
         contentWidth: contentWidth,
     } only %}
         {% block content %}
-            {% include '_builder/builder' with {
+            {% include '_content-blocks' with {
                 blocks: columns,
                 context: ['columns/' ~ columns|length, 'columns'],
                 transformKey: transformKey,

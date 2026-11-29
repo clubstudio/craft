@@ -94,12 +94,10 @@ templates/
 ├── _layouts/          base (the HTML document), master (header, <main>, footer) and error
 ├── _partials/         Header, footer, skip link and the link for a menu item
 ├── _pages/            entry.twig, the template every section uses, includes the one for the entry's type
-├── _builder/          Reads CMS content and passes it to components
-│   ├── blocks/        One template per content block
-│   ├── builder.twig   Renders a list of blocks
-│   └── section.twig   The <section> wrapper with padding and background, embedded by the Section block
+├── _content-blocks/   One template per content block; they read CMS content and pass it to components
+│   └── index.twig     Renders a list of blocks
 ├── _components/       Reusable UI; components take the values they show
-│   └── layout/        Container, split and columns, which arrange what's embedded in them
+│   └── layout/        Section, container, split and columns, which arrange what's embedded in them
 ├── _macros/           Class maps, aspect ratios, transform keys, SVG assets
 ├── _styleguide/       Each component with sample values, at /styleguide in dev mode
 ├── _dev/              Development helpers (the breakpoint helper)
@@ -119,12 +117,12 @@ Sections with URLs use `_pages/entry.twig` as their template. It includes `_page
 
 Error pages in `_errors/` extend `_layouts/error`, which stands alone rather than extending base: it reads nothing from the database, so error pages still render when the database is the problem.
 
-### Content Builder Pattern
+### Content Blocks
 
-The builder system allows content editors to compose pages using reusable blocks:
+Editors compose pages from content blocks, the entries in the Content Blocks field and the Matrix fields nested in it. `_content-blocks/index.twig` renders a list of them:
 
 ```twig
-{% include '_builder/builder' with {
+{% include '_content-blocks' with {
     context: 'page',
     blocks: entry.contentBlocks.all(),
 } only %}
@@ -136,8 +134,8 @@ The builder system allows content editors to compose pages using reusable blocks
 - Supports nested blocks for complex layouts
 
 **Template Resolution Order:**
-1. `_builder/blocks/{context}/{block-type}.twig` (context-specific override, for each context in turn)
-2. `_builder/blocks/{block-type}.twig` (default)
+1. `_content-blocks/{context}/{block-type}.twig` (context-specific override, for each context in turn)
+2. `_content-blocks/{block-type}.twig` (default)
 
 **Example contexts:** `page`, `hero`, `footer`, `columns/2`, `content-and-media`
 
@@ -234,9 +232,9 @@ Utility macros are available in `_macros/`:
 ### Creating New Blocks
 
 1. Create a new entry type in the control panel, and add it to the Matrix field it belongs in (Content Blocks, Section Content, Content or Columns)
-2. Add a template in `templates/_builder/blocks/{block-type-handle}.twig` (kebab-cased: `contentAndMedia` is `content-and-media.twig`)
+2. Add a template in `templates/_content-blocks/{block-type-handle}.twig` (kebab-cased: `contentAndMedia` is `content-and-media.twig`). `index` can't be a block type handle, because `index.twig` renders the blocks
 3. Keep it to reading the block's fields and passing them to a component in `_components/`, adding one if none fits
-4. (Optional) Add a context-specific override in `_builder/blocks/{context}/{block-type-handle}.twig`
+4. (Optional) Add a context-specific override in `_content-blocks/{context}/{block-type-handle}.twig`
 5. If the block contains images, add its transform key suffix with `transforms.buildKey()` and its sizes to `config/custom.php`
 
 **Example block template:**
@@ -251,7 +249,7 @@ Utility macros are available in `_macros/`:
 A block that renders blocks of its own passes `transformKey` and `contentWidth` on:
 
 ```twig
-{% include '_builder/builder' with {
+{% include '_content-blocks' with {
     context: 'my-block',
     blocks: block.content.eagerly().all(),
     transformKey: transformKey,

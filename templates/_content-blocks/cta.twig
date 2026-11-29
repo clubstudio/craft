@@ -1,6 +1,6 @@
 {# CTA: text elements that ask the visitor to act, usually a heading and links. #}
 <div class="space-y-6">
-    {% include '_builder/builder' with {
+    {% include '_content-blocks' with {
         context: 'cta',
         blocks: block.content.eagerly().all(),
         transformKey: transformKey,

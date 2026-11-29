@@ -106,15 +106,14 @@ The site's schema (fields, entry types, sections and settings) lives in `config/
 
 ```
 templates/
-├── _layouts/      Document layouts
-├── _partials/     Header, footer, skip link
-├── _pages/        One template per page entry type
-├── _builder/      Reads CMS content and passes it to components
-│   └── blocks/    One template per content block
-├── _components/   Reusable UI; components take the values they show
-│   └── layout/    Container, split and columns, which arrange what's embedded in them
-├── _styleguide/   Each component with sample values, at /styleguide in dev mode
-└── _macros/       Class maps, transform keys, SVG assets
+├── _layouts/         Document layouts
+├── _partials/        Header, footer, skip link
+├── _pages/           One template per page entry type
+├── _content-blocks/  One template per content block; they read CMS content and pass it to components
+├── _components/      Reusable UI; components take the values they show
+│   └── layout/       Section, container, split and columns, which arrange what's embedded in them
+├── _styleguide/      Each component with sample values, at /styleguide in dev mode
+└── _macros/          Class maps, transform keys, SVG assets
 ```
 
 Pages are composed by editors from blocks in the page builder. Image sizes for each layout are set by transform keys in `config/custom.php`.

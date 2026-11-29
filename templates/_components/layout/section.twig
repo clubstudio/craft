@@ -1,12 +1,30 @@
+{#
+  Section (layout): a <section> with a background and top and bottom padding. Embed it and fill the content block.
+
+  Inputs:
+  - backgroundColor: a background from classes.backgroundColor (none)
+  - paddingTop: none, sm, md or lg (none)
+  - paddingBottom: none, sm, md or lg (none)
+  - id: the element's id, for linking to the section (none)
+  - class: extra classes for the element
+#}
+{% set data = {
+    backgroundColor: 'none',
+    paddingTop: 'none',
+    paddingBottom: 'none',
+    id: null,
+    class: null,
+}|merge(_context|filter(value => value is not null)) %}
+
 {% import '_macros/classes' as classes %}
 
 <section {{ attr({
-    id: block.anchor ? block.anchor|kebab : false,
-    class: [
-        classes.backgroundColor(block.backgroundColor.value ?? 'none'),
-        classes.paddingTop(block.paddingTop.value),
-        classes.paddingBottom(block.paddingBottom.value),
-    ]|join(' '),
+    id: data.id ?: false,
+    class: classes.combine([
+        classes.backgroundColor(data.backgroundColor),
+        classes.paddingTop(data.paddingTop),
+        classes.paddingBottom(data.paddingBottom),
+    ], data.class)|string ?: false,
 }) }}>
     {% block content '' %}
 </section>

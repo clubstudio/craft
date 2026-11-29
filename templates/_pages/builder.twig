@@ -1,7 +1,7 @@
 {% extends '_layouts/master' %}
 
 {% block content %}
-    {% include '_builder/builder' with {
+    {% include '_content-blocks' with {
         context: 'page',
         blocks: entry.contentBlocks.all(),
     } only %}
