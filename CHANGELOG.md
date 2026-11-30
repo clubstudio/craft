@@ -4,7 +4,9 @@ Notable changes to the `clubstudio/craft` starter. The major version follows Cra
 
 Projects get their own copy of the starter when they're created, without this file, so nothing here reaches an existing site until it's ported.
 
-## Unreleased
+## 5.4.0 - 2026-11-30
+
+Vite 8, a `ddev setup` command and sharing over Tailscale, a round of accessibility fixes, and templates named after the CMS fields they render. Sites made from 5.3.0 keep working as they are; Upgrading lists how to port each change.
 
 ### Added
 
@@ -20,7 +22,6 @@ Projects get their own copy of the starter when they're created, without this fi
 - `README.md` matches the templates again. The directory tree drops `cards/`, `_builder/container.twig` and `_critical-css/`, which don't exist, and adds `_components/layout/`, `_styleguide/` and the error layout. Template Hierarchy covers `_pages/entry.twig` and error pages. Accessibility says WCAG 2.2 AA, lists what the templates do, and says heading order is up to editors. The macro list drops `sectionTextContainer` and adds the SVG macro. Creating New Blocks covers adding the entry type to a Matrix field, passing values to a component, and passing `transformKey` and `contentWidth` on.
 - The READMEs and `AGENTS.md` use `ddev craft up` after a pull in place of `ddev craft project-config/apply`, so pending migrations run too.
 - Creating a project is now `composer create-project`, `ddev setup` and `ddev craft install`. The starter's README covers only that and running Vite, and leaves other commands to the project's README.
-
 - Aspect ratios are listed once, in `_macros/media.twig`: `media.aspectRatio(preference)` prints a ratio's class, and with `'value'` its number. `classes.aspectRatio()` and the unused `classes.fontSize()` are removed.
 - `config/custom.php` lists, at the top, the gutter, content widths and gaps its image `sizes` are written for, so they're updated together, and `site.css` points to it.
 - Columns transform keys name the Column Layout (`columns:12`) in place of the number of columns (`columns:2`), and are sized for the widest column. New keys cover the 1:2, 2:1, 1:3 and 3:1 layouts in full width sections, and the 1:2, 2:1, 1:3, 3:1 and 1:1:1 layouts in full bleed sections, which got sizes for the whole section before.
@@ -81,7 +82,6 @@ Projects get their own copy of the starter when they're created, without this fi
 - Remove `<meta name="csrf-token">` from `templates/_layouts/base.twig`, unless the site's own JavaScript reads it. If it does, fetch the token from `/actions/users/session-info` instead.
 - To use semantic rich text classes, copy `config/ckeditor/Paragraph.json` and the `.lead` and `.small` rules in `site.css`, then update saved content: in the database, replace `class="text-xl"` with `class="lead"` and `class="text-sm"` with `class="small"` in rich text fields (back up first, or use `ddev snapshot`). Until then, existing content keeps `text-xl` and `text-sm`, which Tailwind only generates while they appear in the site's source, so add `@source inline("text-xl text-sm");` to `site.css`.
 - If Composer warns that the lock file is out of date, run `ddev composer update --lock`. If it asks about `php-http/discovery`, add `"php-http/discovery": true` to `allow-plugins` in `composer.json`.
-
 - Optional: to move the section wrapper, copy `templates/_components/layout/section.twig` and `templates/_builder/blocks/section.twig`, merging any project changes, and delete `templates/_builder/section.twig`. Change any other `_builder/section` embeds to pass the values in place of `block`.
 - Optional, and after the steps above, which use the old paths: to rename `_builder`, move `templates/_builder/blocks/*` (with any context folders) to `templates/_content-blocks/` and `templates/_builder/builder.twig` to `templates/_content-blocks/index.twig`, then replace `'_builder/builder'` with `'_content-blocks'` and `'_builder/blocks/'` with `'_content-blocks/'` across `templates/`, and update any comments in `config/custom.php`. Rename any entry type with the handle `index` first.
 - Optional: copy `.ddev/commands/host/setup` and `.ddev/share-providers/tailscale.sh` into the project, keeping them executable, with `.ddev/config.share.yaml`, the `beforeRequest` changes in `config/app.web.php` and `allowedHosts` in `vite.config.js`, and update the project's `README.md` from `README.md.default` (Getting started and Commands).
