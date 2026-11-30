@@ -61,7 +61,8 @@ clear_seomatic_cache() {
 PIDS=()
 cleanup() {
   trap - EXIT INT TERM
-  for pid in "${PIDS[@]}"; do
+  # ${PIDS[@]+...} because macOS's bash 3.2 treats an empty array as unbound under set -u.
+  for pid in ${PIDS[@]+"${PIDS[@]}"}; do
     kill "$pid" 2>/dev/null || true
   done
   clear_seomatic_cache

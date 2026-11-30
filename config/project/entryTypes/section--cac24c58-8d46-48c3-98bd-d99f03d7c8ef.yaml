@@ -51,7 +51,7 @@ fieldLayouts:
             elementEditCondition: null
             fieldUid: f01ab0c4-931a-46aa-bcec-67b6c6941e21 # Plain Text
             handle: anchor
-            instructions: 'Optional. Lets you link straight to this section, e.g. "pricing" for /page#pricing.'
+            instructions: 'Optional. Lets you link straight to this section, e.g. "pricing" for /page#pricing. Spaces and capitals are converted for you.'
             label: Anchor
             oldFieldUid: f01ab0c4-931a-46aa-bcec-67b6c6941e21 # Plain Text
             required: false

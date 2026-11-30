@@ -21,11 +21,14 @@ return [
             return;
         }
 
-        // In dev, when the site is opened at a host other than PRIMARY_SITE_URL's (shared with
-        // `ddev share`, for example), use that host for the site's URLs so links and assets work there.
-        $hostInfo = Craft::$app->getRequest()->getHostInfo();
-        if ($hostInfo && $hostInfo !== rtrim(App::env('PRIMARY_SITE_URL') ?? '', '/')) {
-            $_SERVER['PRIMARY_SITE_URL'] = $hostInfo;
+        // In dev, when the site is opened on a tailnet host (shared with `ddev share`), use that host for the
+        // site's URLs so links and assets work there. Only .ts.net hosts, the ones vite.config.js allows, so a
+        // project's other sites and hostnames keep their own URLs. PRIMARY_SITE_URL's path, if any, is kept.
+        $request = Craft::$app->getRequest();
+        if (str_ends_with($request->getHostName() ?? '', '.ts.net')) {
+            $hostInfo = $request->getHostInfo();
+            $path = rtrim(parse_url(App::env('PRIMARY_SITE_URL') ?? '', PHP_URL_PATH) ?? '', '/');
+            $_SERVER['PRIMARY_SITE_URL'] = $hostInfo . $path;
             Craft::setAlias('@web', $hostInfo);
 
             // The asset manager has already resolved its base URL from the old `@web`, so the

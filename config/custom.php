@@ -37,6 +37,31 @@ return [
             'srcset' => [320, 768, 1024, 1400],
             'sizes' => '(min-width: 1024px) calc((100vw - 1.5rem) / 2), 100vw',
         ],
+        'section:full-bleed:columns:111' => [
+            'width' => 320,
+            'srcset' => [320, 768, 1024, 1400],
+            'sizes' => '(min-width: 1024px) calc((100vw - 3rem) / 3), 100vw',
+        ],
+        'section:full-bleed:columns:12' => [
+            'width' => 320,
+            'srcset' => [320, 768, 1024, 1400, 2048],
+            'sizes' => '(min-width: 1024px) calc((100vw - 1.5rem) * 2 / 3), 100vw',
+        ],
+        'section:full-bleed:columns:21' => [
+            'width' => 320,
+            'srcset' => [320, 768, 1024, 1400, 2048],
+            'sizes' => '(min-width: 1024px) calc((100vw - 1.5rem) * 2 / 3), 100vw',
+        ],
+        'section:full-bleed:columns:13' => [
+            'width' => 320,
+            'srcset' => [320, 768, 1024, 1400, 2048],
+            'sizes' => '(min-width: 1024px) calc((100vw - 1.5rem) * 3 / 4), 100vw',
+        ],
+        'section:full-bleed:columns:31' => [
+            'width' => 320,
+            'srcset' => [320, 768, 1024, 1400, 2048],
+            'sizes' => '(min-width: 1024px) calc((100vw - 1.5rem) * 3 / 4), 100vw',
+        ],
         'section:full-bleed:content-and-media' => [
             'width' => 320,
             'srcset' => [320, 768, 1024, 1400],
