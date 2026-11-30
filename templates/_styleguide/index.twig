@@ -331,9 +331,25 @@
 
         <section class="grid gap-8 border-t border-gray-200 py-12 lg:grid-cols-12">
             {{ guide.heading('08', 'Navigation') }}
-            <div class="flex flex-col gap-4 lg:col-span-9">
-                {{ guide.label('Breadcrumb') }}
-                {% include '_components/breadcrumb' only %}
+            <div class="flex flex-col gap-12 lg:col-span-9">
+                <div class="flex flex-col gap-4">
+                    {{ guide.label('Breadcrumb') }}
+                    {% include '_components/breadcrumb' only %}
+                </div>
+                <div class="flex flex-col gap-4">
+                    {{ guide.label('Pagination, page 3 of 9') }}
+                    {# A sample page info, as {% paginate %} would give a listing page. #}
+                    {% include '_components/pagination' with {
+                        pageInfo: create({
+                            class: 'craft\\web\\twig\\variables\\Paginate',
+                            first: 21,
+                            last: 30,
+                            total: 90,
+                            currentPage: 3,
+                            totalPages: 9,
+                        }),
+                    } only %}
+                </div>
             </div>
         </section>
 
@@ -364,6 +380,14 @@
 
             document.querySelectorAll('[data-measure-self]').forEach((element) => {
                 element.querySelector('[data-measure="self"]').textContent = `${Math.round(element.getBoundingClientRect().width)}px`
+            })
+
+            // In a Section row: the padding above and below its content.
+            document.querySelectorAll('[data-measure-padding]').forEach((content) => {
+                const section = content.closest('section')
+                const style = getComputedStyle(section)
+                section.parentElement.querySelector('[data-measure="padding-top"]').textContent = `${parseFloat(style.paddingTop)}px`
+                section.parentElement.querySelector('[data-measure="padding-bottom"]').textContent = `${parseFloat(style.paddingBottom)}px`
             })
 
             // In a layout row: content width, the gutter around it, and the gap between its blocks or columns.

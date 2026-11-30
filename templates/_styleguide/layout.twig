@@ -16,6 +16,12 @@
     { value: 'narrow', name: 'Narrow', description: 'Capped at max-w-narrow. For text that should keep a readable line length.' },
 ] %}
 
+{% set paddings = [
+    { value: 'sm', name: 'Small' },
+    { value: 'md', name: 'Medium' },
+    { value: 'lg', name: 'Large' },
+] %}
+
 {% set splits = [
     { name: 'Media left', mediaPosition: 'left', width: 'full-width' },
     { name: 'Media right', mediaPosition: 'right', width: 'full-width' },
@@ -36,7 +42,7 @@
         <div class="grid gap-8 border-t border-gray-200 pt-12 lg:grid-cols-12">
             {{ guide.heading('09', 'Layout') }}
             <div class="flex flex-col gap-4 lg:col-span-9">
-                <p class="max-w-narrow text-sm">Every Section block sits inside the gutter. Its Content Width sets how wide the content can be, and the blocks inside it are spaced by the block gap. Content & Media and Columns lay out their own content inside that. Sizes are measured at the current window width, so resize to see them change.</p>
+                <p class="max-w-narrow text-sm">Every Section block has its own padding and background, and sits inside the gutter. Its Content Width sets how wide the content can be, and the blocks inside it are spaced by the block gap. Content & Media and Columns lay out their own content inside that. Sizes are measured at the current window width, so resize to see them change.</p>
                 <ul class="flex flex-wrap gap-x-6 gap-y-2 text-xs text-gray-500">
                     <li class="flex items-center gap-2"><span class="size-4 ring-1 ring-black/10 {{ space }}"></span> Space: gutter and gaps</li>
                     <li class="flex items-center gap-2"><span class="size-4 bg-gray-50 ring-1 ring-black/10"></span> Available width</li>
@@ -44,6 +50,38 @@
                     <li class="flex items-center gap-2"><span class="size-4 {{ media }}"></span> Media</li>
                 </ul>
             </div>
+        </div>
+    </div>
+
+    {# Sections #}
+    <div class="flex flex-col gap-8">
+        <div class="px-gutter">{{ guide.label('Section padding and background') }}</div>
+        {% for padding in paddings %}
+            <div data-measure-row class="flex flex-col gap-3">
+                {{ diagram.rowHeader(padding.name, padding == paddings|first ? 'Padding Top and Padding Bottom, set separately on each Section. None is the default.' : null, 'top <span data-measure="padding-top"></span> · bottom <span data-measure="padding-bottom"></span>') }}
+                {% embed '_components/layout/section' with { paddingTop: padding.value, paddingBottom: padding.value, class: space, content: content } only %}
+                    {% block content %}
+                        {% embed '_components/layout/container' with { content: content } only %}
+                            {% block content %}
+                                <div data-measure-padding class="flex h-12 items-center justify-center font-mono text-xs {{ content }}">Content</div>
+                            {% endblock %}
+                        {% endembed %}
+                    {% endblock %}
+                {% endembed %}
+            </div>
+        {% endfor %}
+
+        <div class="flex flex-col gap-3">
+            {{ diagram.rowHeader('Shade', 'The Background option, with Medium padding.', 'bg-shade') }}
+            {% embed '_components/layout/section' with { backgroundColor: 'shade', paddingTop: 'md', paddingBottom: 'md', content: content } only %}
+                {% block content %}
+                    {% embed '_components/layout/container' with { content: content } only %}
+                        {% block content %}
+                            <div class="flex h-12 items-center justify-center font-mono text-xs {{ content }}">Content</div>
+                        {% endblock %}
+                    {% endembed %}
+                {% endblock %}
+            {% endembed %}
         </div>
     </div>
 
