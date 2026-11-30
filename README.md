@@ -119,7 +119,27 @@ Error pages in `_errors/` extend `_layouts/error`, which stands alone rather tha
 
 ### Content Blocks
 
-Editors compose pages from content blocks, the entries in the Content Blocks field and the Matrix fields nested in it. `_content-blocks/index.twig` renders a list of them:
+Editors compose pages from content blocks, the entries in the Content Blocks field and the Matrix fields nested in it. Each level has its own Matrix field, shown here in brackets:
+
+```
+Builder entry (Home and Pages)
+└── [Content Blocks]
+    ├── Hero ───────────────────────────── [Content]
+    └── Section ────────────────────────── [Section Content]
+        ├── Content Group, Content & Media,
+        │   CTA and FAQs ───────────────── [Content]
+        ├── Columns ────────────────────── [Columns]
+        │   ├── Text Column ────────────── [Content]
+        │   └── Image, Video, Testimonial Entry, Statistic
+        └── Image, Video, Rich Text, Logos, Form, Divider
+
+[Content]: Eyebrow, Heading, Paragraph, Links, Accordion, List, Testimonial Entry, Form, Icon,
+Breadcrumb, Image, Image (Inline), Divider
+```
+
+The footer's Call to Action, in Site Settings, is a Content field too. A block type can be in more than one field (Image is in Section Content, Columns and Content), so `_content-blocks/` has one template per block type, not a folder per field. A block that looks different in one place gets a context override instead (below).
+
+`_content-blocks/index.twig` renders a list of blocks:
 
 ```twig
 {% include '_content-blocks' with {
